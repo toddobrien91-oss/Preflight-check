@@ -25,6 +25,7 @@
     margin: 0 auto;
   }
   h1 { font-size: 22px; font-weight: 500; margin: 0 0 4px 0; }
+  h2 { font-size: 18px; font-weight: 500; margin: 0 0 4px 0; }
   .subtle { font-size: 13px; color: #6b6b68; margin: 0; }
   button {
     font-family: inherit;
@@ -40,6 +41,72 @@
   }
   button:hover { background: rgba(0,0,0,0.04); }
   button:active { transform: scale(0.98); }
+  button.primary {
+    background: #185fa5;
+    color: white;
+    border-color: #185fa5;
+    font-weight: 500;
+    padding: 12px 20px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+  button.primary:hover { background: #0c447c; }
+  input[type="text"] {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 12px 14px;
+    border: 0.5px solid rgba(0,0,0,0.3);
+    border-radius: 8px;
+    background: white;
+    color: #1a1a1a;
+    width: 100%;
+    min-height: 48px;
+    text-transform: uppercase;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #185fa5;
+    box-shadow: 0 0 0 2px rgba(24, 95, 165, 0.2);
+  }
+  input::placeholder { color: #a0a09c; text-transform: none; }
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b6b68;
+    margin-bottom: 6px;
+  }
+  .flight-header {
+    background: #ffffff;
+    border: 0.5px solid rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .flight-header-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .flight-num { font-size: 16px; font-weight: 500; color: #1a1a1a; }
+  .flight-route {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .flight-route .arrow { color: #6b6b68; font-size: 16px; }
   .icon {
     display: inline-block;
     width: 1em;
@@ -62,10 +129,7 @@
     transition: transform 0.1s, background 0.2s, border-color 0.2s;
   }
   .tile:active { transform: scale(0.98); }
-  .tile.complete {
-    background: #e8f5ee;
-    border-color: #5dcaa5;
-  }
+  .tile.complete { background: #e8f5ee; border-color: #5dcaa5; }
   .tile.empty { opacity: 0.5; cursor: not-allowed; }
   .tile-header { display: flex; align-items: center; justify-content: space-between; }
   .tile-name { font-weight: 500; font-size: 16px; }
@@ -94,7 +158,7 @@
     cursor: pointer;
   }
   .row-label { font-size: 15px; flex: 1; }
-  .row-label.checked { color: #999;  text-decoration: line-through; }
+  .row-label.checked { color: #999; text-decoration: line-through; }
   .section-header {
     padding: 14px 16px 6px 16px;
     font-size: 13px;
@@ -113,11 +177,7 @@
     overflow: hidden;
     margin-bottom: 1.25rem;
   }
-  .progress-bar {
-    height: 100%;
-    background: #185fa5;
-    transition: width 0.3s;
-  }
+  .progress-bar { height: 100%; background: #185fa5; transition: width 0.3s; }
   .back-btn {
     font-size: 14px;
     display: inline-flex;
@@ -135,23 +195,38 @@
     background: #fcebe7;
   }
   .danger-confirm-text { font-size: 14px; color: #993c1d; font-weight: 500; }
-  .danger-btn {
-    color: #993c1d;
-    border-color: #d85a30;
+  .danger-btn { color: #993c1d; border-color: #d85a30; }
+  .setup-card {
+    background: #ffffff;
+    border: 0.5px solid rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 1rem;
+  }
+  .airport-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
   #app { padding: 0.5rem 0 2rem 0; }
   @media (prefers-color-scheme: dark) {
     html, body { background: #1a1a1a; color: #f0f0ed; }
     button { border-color: rgba(255,255,255,0.3); color: #f0f0ed; }
     button:hover { background: rgba(255,255,255,0.08); }
-    .tile { background: #262624; border-color: rgba(255,255,255,0.15); }
+    button.primary { background: #378add; border-color: #378add; color: white; }
+    button.primary:hover { background: #185fa5; }
+    input[type="text"] { background: #262624; border-color: rgba(255,255,255,0.3); color: #f0f0ed; }
+    input::placeholder { color: #6b6b68; }
+    .tile, .setup-card, .flight-header { background: #262624; border-color: rgba(255,255,255,0.15); }
     .tile.complete { background: #1a3a2a; border-color: #1d9e75; }
     .tile.complete .tile-name,
     .tile.complete .tile-status,
     .tile.complete .tile-icon-main { color: #5dcaa5; }
     .tile-check { color: #5dcaa5; }
     .tile-icon-main { color: #f0f0ed; }
-    .subtle, .section-header, .tile-status { color: #a0a09c; }
+    .subtle, .section-header, .tile-status, .form-label { color: #a0a09c; }
+    .flight-num, .flight-route { color: #f0f0ed; }
+    .flight-route .arrow { color: #a0a09c; }
     .row + .row, .section-header { border-top-color: rgba(255,255,255,0.1); }
     .row-label.checked { color: #6b6b68; }
     .progress-track { background: #333330; }
@@ -167,7 +242,6 @@
 <div id="app"></div>
 
 <script>
-// ===== ICONS (inline SVG, no external deps) =====
 const ICONS = {
   'map-2': '<path d="M3 7v13l6-3 6 3 6-3V4l-6 3-6-3-6 3zM9 4v13M15 7v13" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   'clipboard-check': '<path d="M9 3h6a1 1 0 011 1v1h2a2 2 0 012 2v13a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h2V4a1 1 0 011-1zm0 2v2h6V5H9zm-2 9l3 3 5-5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -178,13 +252,15 @@ const ICONS = {
   'power': '<path d="M12 3v9M5.636 7.636a9 9 0 1012.728 0" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
   'chevron-left': '<path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   'check': '<path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  'check-circle': '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12l3 3 5-6" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  'check-circle': '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12l3 3 5-6" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  'pencil': '<path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
 };
-function icon(name, size = 20) {
-  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+function icon(name, size) {
+  size = size || 20;
+  return '<svg class="icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
 }
 
-// ===== DATA =====
 const PHASES = [
   { id: 'flight-planning', name: 'Flight planning', icon: 'map-2', items: [
     { id: 'efb', label: 'EFB currency' },
@@ -224,24 +300,72 @@ const PHASES = [
     { id: 'pre-check', label: 'Preflight check' },
     { id: 'before-push', label: 'Before push check' }
   ]},
-  { id: 'climbout', name: 'Climbout', icon: 'plane-departure', items: [] },
-  { id: 'cruise', name: 'Cruise', icon: 'plane', items: [] },
-  { id: 'arrival-prep', name: 'Arrival prep', icon: 'route', items: [] },
-  { id: 'descent', name: 'Descent', icon: 'plane-arrival', items: [] },
-  { id: 'shutdown', name: 'Shutdown', icon: 'power', items: [] }
+  { id: 'climbout', name: 'Climbout', icon: 'plane-departure', items: [
+    { id: 'passing-10k', label: 'Passing 10k', sub: [
+      { id: 'econ', label: 'ECON' },
+      { id: 'howgozit', label: 'HOWGOZIT' }
+    ]},
+    { id: 'passing-18k', label: 'Passing 18k', sub: [
+      { id: 'std', label: 'STD' },
+      { id: 'logo-wing', label: 'LOGO / WING' }
+    ]}
+  ]},
+  { id: 'cruise', name: 'Cruise', icon: 'plane', items: [
+    { id: 'arr-timing', label: 'Arrival timing' },
+    { id: 'step-climbs', label: 'Step climbs' },
+    { id: 'crz-wind', label: 'CRZ wind update' },
+    { id: 'fuel', label: 'Fuel status' },
+    { id: 'rvsm', label: 'RVSM check' },
+    { id: 'trim-rudder', label: 'Trim rudder' },
+    { id: 'xpdr', label: 'Transponder' },
+    { id: 'wx-radar', label: 'WX radar' },
+    { id: 'cabin-temps', label: 'Cabin temps' },
+    { id: 'seatbelt-pa', label: 'Seatbelt / PA' }
+  ]},
+  { id: 'arrival-prep', name: 'Arrival prep', icon: 'route', items: [
+    { id: 'atis', label: 'ATIS' },
+    { id: 'ldg-data', label: 'LDG data' },
+    { id: 'ab-setting', label: 'AB setting' },
+    { id: 't-proc', label: 'T-PROC' },
+    { id: 'f5-ga', label: 'F5 GA' },
+    { id: 'std-taxi', label: 'STD taxi route' },
+    { id: 'vnav-desc', label: 'VNAV descent' },
+    { id: 'radios', label: 'Radios' },
+    { id: 'terrain-wx', label: 'Terrain / WX' },
+    { id: 'apr-mins', label: 'APR mins' },
+    { id: 'vref-tgt', label: 'VREF / TGT' },
+    { id: 'desc-check', label: 'Descent check' },
+    { id: 'cabin-pa', label: 'Cabin PA' }
+  ]},
+  { id: 'descent', name: 'Descent', icon: 'plane-arrival', items: [
+    { id: 'tcas-blw', label: 'TCAS BLW' },
+    { id: 'vpath-wind', label: 'VPATH / wind' }
+  ]},
+  { id: 'shutdown', name: 'Shutdown', icon: 'power', items: [
+    { id: 'aft-ldg-flow', label: 'AFT LDG flow' },
+    { id: 'apu-start', label: 'APU start' },
+    { id: 'n2-shutdown', label: '#2 shutdown' },
+    { id: 'gate-status', label: 'Gate status' },
+    { id: 'post-in', label: 'Post in' },
+    { id: 'writeups', label: 'Writeups' },
+    { id: 'zero-1080', label: '0000, 108.0' }
+  ]}
 ];
 
-// ===== STATE =====
-const STORAGE_KEY = 'flight-checklist-state-v1';
-let state = {};
-let view = { page: 'home', phaseId: null };
+const STORAGE_KEY = 'flight-checklist-state-v2';
+let state = { checks: {}, flight: null };
+let view = { page: 'setup', phaseId: null };
 let confirmingReset = false;
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    state = raw ? JSON.parse(raw) : {};
-  } catch { state = {}; }
+    const parsed = raw ? JSON.parse(raw) : {};
+    state = {
+      checks: parsed.checks || {},
+      flight: parsed.flight || null
+    };
+  } catch { state = { checks: {}, flight: null }; }
 }
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
@@ -249,8 +373,8 @@ function saveState() {
 
 function flattenItems(items) {
   const out = [];
-  items.forEach(i => {
-    if (i.sub) i.sub.forEach(s => out.push(`${i.id}.${s.id}`));
+  items.forEach(function(i) {
+    if (i.sub) i.sub.forEach(function(s) { out.push(i.id + '.' + s.id); });
     else out.push(i.id);
   });
   return out;
@@ -258,43 +382,143 @@ function flattenItems(items) {
 function phaseStats(phase) {
   const keys = flattenItems(phase.items);
   const total = keys.length;
-  const done = keys.filter(k => state[`${phase.id}.${k}`]).length;
-  return { total, done, complete: total > 0 && done === total };
+  const done = keys.filter(function(k) { return state.checks[phase.id + '.' + k]; }).length;
+  return { total: total, done: done, complete: total > 0 && done === total };
 }
 
-// ===== RENDER: HOME =====
+function renderSetup() {
+  const app = document.getElementById('app');
+  const f = state.flight || { number: '', departure: '', arrival: '' };
+  const isEditing = !!state.flight;
+
+  app.innerHTML =
+    '<div style="margin-bottom: 1.5rem;">' +
+      '<h1>' + (isEditing ? 'Flight details' : 'New flight') + '</h1>' +
+      '<p class="subtle">' + (isEditing ? 'Update flight info or start a new one' : 'Enter your flight info to begin') + '</p>' +
+    '</div>' +
+    '<div class="setup-card">' +
+      '<div class="form-group">' +
+        '<label class="form-label" for="flight-num-input">Flight number</label>' +
+        '<input type="text" id="flight-num-input" placeholder="UA1234" value="' + f.number + '" autocomplete="off" autocapitalize="characters" />' +
+      '</div>' +
+      '<div class="airport-grid">' +
+        '<div class="form-group" style="margin-bottom: 0;">' +
+          '<label class="form-label" for="dep-input">Departure</label>' +
+          '<input type="text" id="dep-input" placeholder="KIAD" value="' + f.departure + '" autocomplete="off" autocapitalize="characters" maxlength="4" />' +
+        '</div>' +
+        '<div class="form-group" style="margin-bottom: 0;">' +
+          '<label class="form-label" for="arr-input">Arrival</label>' +
+          '<input type="text" id="arr-input" placeholder="KLAX" value="' + f.arrival + '" autocomplete="off" autocapitalize="characters" maxlength="4" />' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<button id="start-btn" class="primary" style="width: 100%;">' +
+      (isEditing ? 'Continue flight' : 'Start new flight') +
+    '</button>' +
+    (isEditing ? '<button id="continue-btn" style="width: 100%; margin-top: 8px;">Keep current flight, go to checklists</button>' : '');
+
+  const numInput = document.getElementById('flight-num-input');
+  const depInput = document.getElementById('dep-input');
+  const arrInput = document.getElementById('arr-input');
+
+  [numInput, depInput, arrInput].forEach(function(inp) {
+    inp.addEventListener('input', function() { inp.value = inp.value.toUpperCase(); });
+  });
+
+  document.getElementById('start-btn').onclick = function() {
+    const number = numInput.value.trim().toUpperCase();
+    const departure = depInput.value.trim().toUpperCase();
+    const arrival = arrInput.value.trim().toUpperCase();
+    if (!number && !departure && !arrival) {
+      alert('Please enter at least one piece of flight info');
+      return;
+    }
+    const isNewFlight = !state.flight ||
+      state.flight.number !== number ||
+      state.flight.departure !== departure ||
+      state.flight.arrival !== arrival;
+
+    if (isNewFlight && state.flight) {
+      if (!confirm('Starting a new flight will reset all checklist progress. Continue?')) return;
+      state.checks = {};
+    }
+    state.flight = { number: number, departure: departure, arrival: arrival };
+    saveState();
+    view = { page: 'home', phaseId: null };
+    render();
+    window.scrollTo(0, 0);
+  };
+
+  const contBtn = document.getElementById('continue-btn');
+  if (contBtn) {
+    contBtn.onclick = function() {
+      view = { page: 'home', phaseId: null };
+      render();
+      window.scrollTo(0, 0);
+    };
+  }
+}
+
+function flightHeaderHTML() {
+  if (!state.flight) return '';
+  const f = state.flight;
+  const hasNum = !!f.number;
+  const hasRoute = f.departure || f.arrival;
+  return '<div class="flight-header">' +
+    '<div class="flight-header-main">' +
+      (hasNum ? '<div class="flight-num">' + f.number + '</div>' : '') +
+      (hasRoute ?
+        '<div class="flight-route">' +
+          '<span>' + (f.departure || '----') + '</span>' +
+          '<span class="arrow">' + icon('arrow-right', 14) + '</span>' +
+          '<span>' + (f.arrival || '----') + '</span>' +
+        '</div>'
+      : '') +
+    '</div>' +
+    '<button id="edit-flight" aria-label="Edit flight info" style="padding: 6px 10px; min-height: 32px;">' + icon('pencil', 14) + '</button>' +
+  '</div>';
+}
+function attachFlightHeaderHandlers() {
+  const edit = document.getElementById('edit-flight');
+  if (edit) {
+    edit.onclick = function() { view = { page: 'setup', phaseId: null }; render(); window.scrollTo(0, 0); };
+  }
+}
+
 function renderHome() {
   const app = document.getElementById('app');
-  const totalDone = PHASES.filter(p => phaseStats(p).complete).length;
-  const totalPhases = PHASES.filter(p => p.items.length > 0).length;
+  const totalDone = PHASES.filter(function(p) { return phaseStats(p).complete; }).length;
+  const totalPhases = PHASES.filter(function(p) { return p.items.length > 0; }).length;
 
-  app.innerHTML = `
-    <div style="margin-bottom: 1.5rem;">
-      <h1>Flight checklist</h1>
-      <p class="subtle">${totalDone} of ${totalPhases} phases complete</p>
-    </div>
-    <div id="tiles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;"></div>
-    <div id="reset-zone" style="margin-top: 1.5rem; display: flex; justify-content: center;"></div>
-  `;
+  app.innerHTML =
+    flightHeaderHTML() +
+    '<div style="margin-bottom: 1.25rem;">' +
+      '<h1>Flight checklist</h1>' +
+      '<p class="subtle">' + totalDone + ' of ' + totalPhases + ' phases complete</p>' +
+    '</div>' +
+    '<div id="tiles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;"></div>' +
+    '<div id="reset-zone" style="margin-top: 1.5rem; display: flex; justify-content: center;"></div>';
+
+  attachFlightHeaderHandlers();
 
   const tiles = document.getElementById('tiles');
-  PHASES.forEach(phase => {
-    const { total, done, complete } = phaseStats(phase);
+  PHASES.forEach(function(phase) {
+    const stats = phaseStats(phase);
+    const total = stats.total, done = stats.done, complete = stats.complete;
     const empty = total === 0;
     const pct = total ? Math.round((done / total) * 100) : 0;
 
     const tile = document.createElement('button');
     tile.className = 'tile' + (complete ? ' complete' : '') + (empty ? ' empty' : '');
-    tile.innerHTML = `
-      <div class="tile-header">
-        <span class="tile-icon-main">${icon(phase.icon, 22)}</span>
-        ${complete ? `<span class="tile-check">${icon('check-circle', 22)}</span>` : ''}
-      </div>
-      <div class="tile-name">${phase.name}</div>
-      <div class="tile-status">${empty ? 'Coming soon' : complete ? 'Complete' : `${done} of ${total} · ${pct}%`}</div>
-    `;
+    tile.innerHTML =
+      '<div class="tile-header">' +
+        '<span class="tile-icon-main">' + icon(phase.icon, 22) + '</span>' +
+        (complete ? '<span class="tile-check">' + icon('check-circle', 22) + '</span>' : '') +
+      '</div>' +
+      '<div class="tile-name">' + phase.name + '</div>' +
+      '<div class="tile-status">' + (empty ? 'Coming soon' : complete ? 'Complete' : done + ' of ' + total + ' · ' + pct + '%') + '</div>';
     if (!empty) {
-      tile.onclick = () => { view = { page: 'checklist', phaseId: phase.id }; render(); window.scrollTo(0, 0); };
+      tile.onclick = function() { view = { page: 'checklist', phaseId: phase.id }; render(); window.scrollTo(0, 0); };
     }
     tiles.appendChild(tile);
   });
@@ -306,98 +530,97 @@ function renderResetZone() {
   const zone = document.getElementById('reset-zone');
   if (!zone) return;
   if (confirmingReset) {
-    zone.innerHTML = `
-      <div class="danger-confirm">
-        <div class="danger-confirm-text">Reset every checkbox across all phases?</div>
-        <div style="display: flex; gap: 8px;">
-          <button id="confirm-reset" class="danger-btn">Yes, reset all</button>
-          <button id="cancel-reset">Cancel</button>
-        </div>
-      </div>
-    `;
-    document.getElementById('confirm-reset').onclick = () => {
-      state = {};
+    zone.innerHTML =
+      '<div class="danger-confirm">' +
+        '<div class="danger-confirm-text">Reset every checkbox across all phases?</div>' +
+        '<div style="display: flex; gap: 8px;">' +
+          '<button id="confirm-reset" class="danger-btn">Yes, reset all</button>' +
+          '<button id="cancel-reset">Cancel</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('confirm-reset').onclick = function() {
+      state.checks = {};
       saveState();
       confirmingReset = false;
       render();
     };
-    document.getElementById('cancel-reset').onclick = () => {
+    document.getElementById('cancel-reset').onclick = function() {
       confirmingReset = false;
       renderResetZone();
     };
   } else {
-    zone.innerHTML = `<button id="reset-all">Reset all phases</button>`;
-    document.getElementById('reset-all').onclick = () => {
+    zone.innerHTML = '<button id="reset-all">Reset all phases</button>';
+    document.getElementById('reset-all').onclick = function() {
       confirmingReset = true;
       renderResetZone();
     };
   }
 }
 
-// ===== RENDER: CHECKLIST =====
 function renderChecklist() {
-  const phase = PHASES.find(p => p.id === view.phaseId);
-  const { total, done } = phaseStats(phase);
+  const phase = PHASES.find(function(p) { return p.id === view.phaseId; });
+  const stats = phaseStats(phase);
+  const total = stats.total, done = stats.done;
   const pct = total ? Math.round((done / total) * 100) : 0;
   const app = document.getElementById('app');
 
-  app.innerHTML = `
-    <div style="margin-bottom: 1rem;">
-      <button id="back-btn" class="back-btn">${icon('chevron-left', 18)} All phases</button>
-    </div>
-    <div style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 12px;">
-      <span style="font-size: 28px; color: #6b6b68;">${icon(phase.icon, 28)}</span>
-      <div style="flex: 1;">
-        <h1>${phase.name}</h1>
-        <p class="subtle">${done} of ${total} complete · ${pct}%</p>
-      </div>
-      <button id="reset-phase">Reset</button>
-    </div>
-    <div class="progress-track"><div class="progress-bar" style="width: ${pct}%;"></div></div>
-    <div id="items" class="items-container" style="background: #ffffff; border: 0.5px solid rgba(0,0,0,0.15); border-radius: 12px; overflow: hidden;"></div>
-  `;
+  app.innerHTML =
+    flightHeaderHTML() +
+    '<div style="margin-bottom: 1rem;">' +
+      '<button id="back-btn" class="back-btn">' + icon('chevron-left', 18) + ' All phases</button>' +
+    '</div>' +
+    '<div style="margin-bottom: 1.25rem; display: flex; align-items: center; gap: 12px;">' +
+      '<span style="font-size: 28px; color: #6b6b68;">' + icon(phase.icon, 28) + '</span>' +
+      '<div style="flex: 1;">' +
+        '<h1>' + phase.name + '</h1>' +
+        '<p class="subtle">' + done + ' of ' + total + ' complete · ' + pct + '%</p>' +
+      '</div>' +
+      '<button id="reset-phase">Reset</button>' +
+    '</div>' +
+    '<div class="progress-track"><div class="progress-bar" style="width: ' + pct + '%;"></div></div>' +
+    '<div id="items" class="items-container" style="background: #ffffff; border: 0.5px solid rgba(0,0,0,0.15); border-radius: 12px; overflow: hidden;"></div>';
+
+  attachFlightHeaderHandlers();
 
   const items = document.getElementById('items');
-  phase.items.forEach((item, idx) => {
+  phase.items.forEach(function(item) {
     if (item.sub) {
-      const allSubDone = item.sub.every(s => state[`${phase.id}.${item.id}.${s.id}`]);
+      const allSubDone = item.sub.every(function(s) { return state.checks[phase.id + '.' + item.id + '.' + s.id]; });
       const header = document.createElement('div');
       header.className = 'section-header';
-      header.innerHTML = `${item.label}${allSubDone ? `<span style="color: #0f6e56;">${icon('check', 16)}</span>` : ''}`;
+      header.innerHTML = item.label + (allSubDone ? '<span style="color: #0f6e56;">' + icon('check', 16) + '</span>' : '');
       items.appendChild(header);
-
-      item.sub.forEach(sub => {
-        const key = `${phase.id}.${item.id}.${sub.id}`;
+      item.sub.forEach(function(sub) {
+        const key = phase.id + '.' + item.id + '.' + sub.id;
         items.appendChild(makeRow(key, sub.label, true, phase));
       });
     } else {
-      const key = `${phase.id}.${item.id}`;
+      const key = phase.id + '.' + item.id;
       items.appendChild(makeRow(key, item.label, false, phase));
     }
   });
 
-  document.getElementById('back-btn').onclick = () => { view = { page: 'home', phaseId: null }; render(); window.scrollTo(0, 0); };
-  document.getElementById('reset-phase').onclick = () => {
-    Object.keys(state).forEach(k => { if (k.startsWith(phase.id + '.')) delete state[k]; });
+  document.getElementById('back-btn').onclick = function() { view = { page: 'home', phaseId: null }; render(); window.scrollTo(0, 0); };
+  document.getElementById('reset-phase').onclick = function() {
+    Object.keys(state.checks).forEach(function(k) { if (k.indexOf(phase.id + '.') === 0) delete state.checks[k]; });
     saveState();
     render();
   };
 }
 
 function makeRow(key, label, indented, phase) {
-  const checked = !!state[key];
+  const checked = !!state.checks[key];
   const row = document.createElement('label');
   row.className = 'row' + (indented ? ' indented' : '');
-  row.innerHTML = `
-    <input type="checkbox" ${checked ? 'checked' : ''} />
-    <div class="row-label${checked ? ' checked' : ''}">${label}</div>
-  `;
-  row.querySelector('input').onchange = (e) => {
-    state[key] = e.target.checked;
+  row.innerHTML =
+    '<input type="checkbox" ' + (checked ? 'checked' : '') + ' />' +
+    '<div class="row-label' + (checked ? ' checked' : '') + '">' + label + '</div>';
+  row.querySelector('input').onchange = function(e) {
+    state.checks[key] = e.target.checked;
     saveState();
-    const { complete } = phaseStats(phase);
-    if (complete) {
-      setTimeout(() => {
+    const stats = phaseStats(phase);
+    if (stats.complete) {
+      setTimeout(function() {
         view = { page: 'home', phaseId: null };
         render();
         window.scrollTo(0, 0);
@@ -410,11 +633,14 @@ function makeRow(key, label, indented, phase) {
 }
 
 function render() {
-  if (view.page === 'home') renderHome();
+  if (view.page === 'setup') renderSetup();
+  else if (view.page === 'home') renderHome();
   else renderChecklist();
 }
 
 loadState();
+if (!state.flight) view = { page: 'setup', phaseId: null };
+else view = { page: 'home', phaseId: null };
 render();
 </script>
 </body>
